@@ -12,7 +12,7 @@ if ! command -v appimagetool >/dev/null 2>&1; then
 fi
 
 rm -rf build dist AppDir
-pyinstaller --noconfirm --clean --onefile --windowed --name 'Nakli Launcher' --collect-all tkinter --hidden-import=requests nklauncher.py
+pyinstaller --noconfirm --clean --onefile --windowed --name 'Nakli Launcher' --collect-all tkinter nklauncher.py
 mkdir -p AppDir/usr/bin AppDir/usr/share/applications
 cp "dist/Nakli Launcher" AppDir/usr/bin/nakli-launcher
 cat > AppDir/AppRun <<'EOF'
@@ -24,7 +24,7 @@ chmod +x AppDir/AppRun AppDir/usr/bin/nakli-launcher
 cat > AppDir/nakli-launcher.desktop <<'EOF'
 [Desktop Entry]
 Name=Nakli Launcher
-Comment=Modrinth browser and Minecraft profile helper
+Comment=Open Minecraft Java Edition 1.21.0
 Exec=nakli-launcher
 Icon=nakli-launcher
 Type=Application
@@ -33,5 +33,6 @@ Terminal=false
 EOF
 cp AppDir/nakli-launcher.desktop AppDir/usr/share/applications/nakli-launcher.desktop
 cp icon.svg AppDir/nakli-launcher.svg
+cp icon.svg AppDir/.DirIcon
 appimagetool AppDir "dist/NakliLauncher-x86_64.AppImage"
 chmod +x "dist/NakliLauncher-x86_64.AppImage"
