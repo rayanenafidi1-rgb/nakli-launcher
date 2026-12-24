@@ -1,15 +1,16 @@
 # Nakli Launcher
 
-Nakli Launcher is a lightweight Linux desktop companion for Minecraft Java Edition 1.21.0 and Fabric. It opens the official Minecraft Launcher and links to the official Fabric installer. It does not search for or download mods.
+Nakli Launcher is a lightweight Linux desktop companion for Minecraft Java Edition and Fabric. It opens an installed Silent Client, Minecraft Launcher, or Prism Launcher, and links to the official game and Fabric download pages. It does not search for or download mods.
 
-## Set up Fabric
+## Use your installed game
 
-1. Click **Get Fabric** or visit the [official Fabric installer page](https://fabricmc.net/use/installer/).
-2. In the installer, choose **Client**, Minecraft **1.21.0**, then click **Install**.
-3. Click **Open Minecraft Launcher** and select the Fabric 1.21.0 profile.
-4. Sign in with an account that owns Minecraft and launch it once while online. The official launcher may then offer offline play for that installed profile when you have no connection.
+1. Click **Open Minecraft Launcher**. Nakli checks for an installed Silent Client first, then Minecraft Launcher and Prism Launcher.
+2. Choose an installed Fabric profile in that launcher. The local game folder may contain different versions.
+3. To install Minecraft or a missing version, click **Get Minecraft** and use [Minecraft's official download page](https://www.minecraft.net/download). Sign in with an account that owns the game.
+4. To install Fabric, click **Get Fabric** or visit the [official Fabric installer page](https://fabricmc.net/use/installer/). Choose **Client**, select the Minecraft version, then click **Install**.
+5. Launch that profile while online once. The official launcher may then offer offline play for the installed profile when you have no connection.
 
-Fabric is a mod loader. To use mods, add Fabric-compatible mod JAR files to the .minecraft/mods folder. Many mods also need Fabric API. Nakli Launcher does not provide mods. Minecraft itself and account access are not included.
+Fabric is a mod loader. Add Fabric-compatible mod JAR files to the profile's mods folder if you want additional mods. Many mods also need Fabric API. Nakli Launcher does not provide mods or Minecraft files.
 
 ## Run from source
 
@@ -24,7 +25,3 @@ Install Python 3, pip, PyInstaller, and appimagetool, then run:
     bash build_appimage.sh
 
 The file will be written to dist/NakliLauncher-x86_64.AppImage.
-
-## GitHub Actions
-
-Pushing to main builds an AppImage artifact. A version tag such as v0.3.0 also creates or updates a GitHub Release containing the AppImage.
