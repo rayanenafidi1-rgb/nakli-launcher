@@ -1,19 +1,15 @@
 # Nakli Launcher
 
-Nakli Launcher is a lightweight Linux desktop companion that opens the Minecraft Launcher and helps you get to Minecraft Java Edition 1.21.0. This version has no mod search or mod installation.
+Nakli Launcher is a lightweight Linux desktop companion for Minecraft Java Edition 1.21.0 and Fabric. It opens the official Minecraft Launcher and links to the official Fabric installer. It does not search for or download mods.
 
-## Playing Minecraft
+## Set up Fabric
 
-Nakli Launcher does not include Minecraft. Install the official Minecraft Launcher, sign in with an account that owns Minecraft, and use **Open Minecraft Launcher**. In the official launcher, create an installation for Java 1.21.0 and launch it once while online. The official launcher may then let you play that installed version offline when you have no connection.
+1. Click **Get Fabric** or visit the [official Fabric installer page](https://fabricmc.net/use/installer/).
+2. In the installer, choose **Client**, Minecraft **1.21.0**, then click **Install**.
+3. Click **Open Minecraft Launcher** and select the Fabric 1.21.0 profile.
+4. Sign in with an account that owns Minecraft and launch it once while online. The official launcher may then offer offline play for that installed profile when you have no connection.
 
-An offline name or profile in this app cannot authenticate a Minecraft account or grant game access. Nakli Launcher opens the installed launcher; it does not directly start the game.
-
-## Features
-
-- Opens the installed Minecraft Launcher or Prism Launcher.
-- Provides a quick link to the local .minecraft folder.
-- Focuses on Java Edition 1.21.0 without add-on downloads.
-- Includes a compact dark interface and custom app logo.
+Fabric is a mod loader. To use mods, add Fabric-compatible 0.jar0 files to `.minecraft/mods`; many mods also need Fabric API. Nakli Launcher does not provide mods. Minecraft itself and account access are not included.
 
 ## Run from source
 
@@ -24,15 +20,15 @@ python3 nklauncher.py
 
 ## Build an AppImage locally
 
-Install Python 3, pip, PyInstaller, and appimagetool, then run:
+Install Python 3, pip, PyInstaller, and `appimagetool`, then run:
 
 ```sh
 python3 -m pip install -r requirements.txt pyinstaller
 bash build_appimage.sh
 ```
 
-The file will be written to dist/NakliLauncher-x86_64.AppImage.
+The file will be written to `dist/NakliLauncher-x86_64.AppImage`.
 
 ## GitHub Actions
 
-Pushing to main builds an AppImage artifact. Pushing a version tag such as v0.2.0 also creates or updates a GitHub Release containing the AppImage.
+Pushing to `main` builds an AppImage artifact. A version tag such as `v0.3.0` also creates or updates a GitHub Release containing the AppImage.
