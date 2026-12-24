@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Nakli Launcher: a lightweight front door to Minecraft Java and Fabric."""
 from __future__ import annotations
+import os
 import shutil
 import subprocess
 import webbrowser
 from pathlib import Path
+from shlex import split as split_command
 from tkinter import StringVar, Tk, messagebox, ttk
 
 APP_NAME = "Nakli Launcher"
@@ -63,24 +65,29 @@ class NakliLauncher(Tk):
         hero = ttk.Frame(outer, style="Panel.TFrame", padding=26)
         hero.pack(fill="x", pady=(0, 18))
         ttk.Label(hero, text="Your Fabric world starts here.", style="Hero.TLabel").pack(anchor="w")
-        ttk.Label(hero, text="Set up Fabric for Minecraft Java 1.21.0, then launch your Fabric profile.", style="PanelMuted.TLabel").pack(anchor="w", pady=(8, 22))
+        ttk.Label(hero, text="Use your installed Minecraft files and choose a Fabric profile.", style="PanelMuted.TLabel").pack(anchor="w", pady=(8, 22))
         actions = ttk.Frame(hero, style="Panel.TFrame")
         actions.pack(fill="x")
         self.version_box = ttk.Combobox(actions, textvariable=self.version, values=(MC_VERSION,), width=11, state="readonly")
         self.version_box.pack(side="left", padx=(0, 12))
+        ttk.Button(actions, text="Get Minecraft", command=self._minecraft_download).pack(side="left", padx=(0, 8))
         ttk.Button(actions, text="Get Fabric", command=self._fabric_help).pack(side="left", padx=(0, 8))
         ttk.Button(actions, text="Open Minecraft Launcher", style="Accent.TButton", command=self._open_launcher).pack(side="left")
         ttk.Button(actions, text="Open Minecraft folder", command=self._open_game_folder).pack(side="left", padx=10)
         cards = ttk.Frame(outer)
         cards.pack(fill="both", expand=True, pady=(2, 0))
-        self._card(cards, "01", "Install Fabric", "Use the official Fabric installer. Choose Client and Minecraft 1.21.0, then click Install.", 0)
-        self._card(cards, "02", "Launch Fabric", "Open Minecraft Launcher and select the Fabric 1.21.0 installation from the Play profile menu.", 1)
-        self._card(cards, "03", "Add Fabric mods", "Put Fabric-compatible mod .jar files in .minecraft/mods. Nakli does not download mods, and many mods also need Fabric API.", 2)
+        self._card(cards, "01", "Use your game", "Nakli looks for Silent Client first, then Minecraft Launcher or Prism Launcher. Your local profiles stay in your game folder.", 0)
+        self._card(cards, "02", "Install a version", "This folder has Fabric profiles for 1.21.11 and 26.4. Minecraft 1.21.0 is not installed yet; install it online in your launcher first.", 1)
+        self._card(cards, "03", "Launch Fabric", "Open the launcher and choose a Fabric profile. Add compatible mod JARs to the profile's mods folder if you want additional mods.", 2)
         foot = ttk.Frame(outer)
         foot.pack(fill="x", pady=(18, 0))
         ttk.Label(foot, textvariable=self.status, style="Muted.TLabel").pack(side="left")
         ttk.Button(foot, text="Minecraft help", command=lambda: webbrowser.open("https://help.minecraft.net/")).pack(side="right")
-        ttk.Label(outer, text="Sign in with an account that owns Minecraft. For offline play, launch the installed Fabric profile once while online first.", style="Muted.TLabel").pack(anchor="w", pady=(12, 0))
+        ttk.Label(outer, text="Use an account that owns Minecraft. Offline play requires a profile already installed and authenticated by its launcher.", style="Muted.TLabel").pack(anchor="w", pady=(12, 0))
+
+    def _minecraft_download(self) -> None:
+        webbrowser.open("https://www.minecraft.net/download")
+        self.status.set("Opened Minecraft's official download page. Install the Linux launcher there.")
 
     def _fabric_help(self) -> None:
         webbrowser.open("https://fabricmc.net/use/installer/")
@@ -95,13 +102,22 @@ class NakliLauncher(Tk):
         parent.columnconfigure(column, weight=1, uniform="cards")
 
     def _open_launcher(self) -> None:
-        candidates = ("minecraft-launcher", "minecraft-launcher-gtk", "prismlauncher")
+        candidates = ("silentclient-launcher", "minecraft-launcher", "minecraft-launcher-gtk", "prismlauncher")
         command = next((shutil.which(item) for item in candidates if shutil.which(item)), None)
+        if not command:
+            desktop_file = HOME / ".local/share/applications/silentclient-launcher.desktop"
+            try:
+                exec_line = next(line[5:] for line in desktop_file.read_text(encoding="utf-8").splitlines() if line.startswith("Exec="))
+                candidate = split_command(exec_line)[0]
+                if Path(candidate).is_file() and os.access(candidate, os.X_OK):
+                    command = candidate
+            except (OSError, StopIteration, ValueError):
+                pass
         if command:
             subprocess.Popen([command], start_new_session=True)
-            self.status.set("Minecraft Launcher opened. Select the Fabric 1.21.0 profile to play.")
+            self.status.set("Your installed Minecraft launcher opened. Choose an installed Fabric profile there.")
             return
-        messagebox.showinfo("Minecraft Launcher not found", "Install the official Minecraft Launcher first, then open it here. Nakli Launcher does not include Minecraft itself.")
+        messagebox.showinfo("Minecraft launcher not found", "Install Minecraft Launcher or Silent Client, then open it here. Nakli does not include Minecraft files.")
 
     def _open_game_folder(self) -> None:
         GAME_DIR.mkdir(parents=True, exist_ok=True)
