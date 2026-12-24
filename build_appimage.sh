@@ -12,7 +12,7 @@ if ! command -v appimagetool >/dev/null 2>&1; then
 fi
 
 rm -rf build dist AppDir
-pyinstaller --noconfirm --clean --windowed --name 'Nakli Launcher' --collect-all tkinter --hidden-import=requests nklauncher.py
+pyinstaller --noconfirm --clean --onefile --windowed --name 'Nakli Launcher' --collect-all tkinter --hidden-import=requests nklauncher.py
 mkdir -p AppDir/usr/bin AppDir/usr/share/applications
 cp "dist/Nakli Launcher" AppDir/usr/bin/nakli-launcher
 cat > AppDir/AppRun <<'EOF'
